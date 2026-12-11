@@ -30,7 +30,7 @@ def main() -> int:
                             capture_output=True, text=True, cwd=ROOT)
     if result.returncode == 0:
         return 0
-    print(f"Линтер тестов нашел нарушения в {rel} (правила - tests/AGENTS.md). Исправь их:\n"
+    print(f"Линтер тестов нашел нарушения в {rel} (правила - tests/GIGACODE.md). Исправь их:\n"
           f"{result.stdout}{result.stderr}", file=sys.stderr)
     return 2
 

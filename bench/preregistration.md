@@ -12,10 +12,10 @@
 
 ## 3. Условия
 - A-full - все тексты шаблона;
-- B-domain - корневой `AGENTS.md` без раздела про скиллы и `tests/AGENTS.md`;
-- C-minimal - корневой `AGENTS.md`, только разделы "Проект", "Команды", "Границы".
+- B-domain - корневой `GIGACODE.md` без раздела про скиллы и `tests/GIGACODE.md`;
+- C-minimal - корневой `GIGACODE.md`, только разделы "Проект", "Команды", "Границы".
 
-Одинаково во всех условиях: код, `specs/requirements.md`, `specs/openapi.json`, хуки `.claude/settings.json`, агент, модель, текст задачи.
+Одинаково во всех условиях: код, `specs/requirements.md`, `specs/openapi.json`, хуки `.gigacode/settings.json`, агент, модель, текст задачи.
 
 ## 4. Агент и прогоны
 Агент и модель: ____________ (команда - `bench/ablation.toml`)

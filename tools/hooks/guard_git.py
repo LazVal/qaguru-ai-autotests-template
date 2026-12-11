@@ -22,7 +22,7 @@ def main() -> int:
     match = GIT_WRITE.search(command)
     if not match or os.environ.get("ALLOW_GIT_WRITE") == "1":
         return 0
-    print(f"BLOCKED: git {match.group(1)} запрещен правилами проекта (AGENTS.md, раздел Границы). "
+    print(f"BLOCKED: git {match.group(1)} запрещен правилами проекта (GIGACODE.md, раздел Границы). "
           "Сообщи человеку, что изменения готовы, и предложи команду - он выполнит ее сам. "
           "Хук: tools/hooks/guard_git.py", file=sys.stderr)
     return 2

@@ -1,14 +1,14 @@
-# B-domain: только корневой AGENTS.md (без раздела про скиллы) и tests/AGENTS.md.
+# B-domain: только корневой GIGACODE.md (без раздела про скиллы) и tests/GIGACODE.md.
 # Спеки продукта (requirements.md, openapi.json) остаются во всех условиях: это данные задачи.
-title = "B-domain: AGENTS.md и tests/AGENTS.md, без скиллов"
+title = "B-domain: GIGACODE.md и tests/GIGACODE.md, без скиллов"
 remove = [
   ".agents",
-  ".claude/skills",
-  "tests/ui/AGENTS.md",
+  ".gigacode/skills",
+  "tests/ui/GIGACODE.md",
   "specs/constitution.md",
   "specs/README.md",
   "specs/features",
   "docs",
 ]
 [strip_sections]
-"AGENTS.md" = ["Скиллы"]
+"GIGACODE.md" = ["Скиллы"]

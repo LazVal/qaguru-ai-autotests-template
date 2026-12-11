@@ -1,14 +1,14 @@
-# C-minimal: только корневой AGENTS.md, сокращенный до команд и границ.
-title = "C-minimal: корневой AGENTS.md, только команды и границы"
+# C-minimal: только корневой GIGACODE.md, сокращенный до команд и границ.
+title = "C-minimal: корневой GIGACODE.md, только команды и границы"
 remove = [
   ".agents",
-  ".claude/skills",
-  "tests/ui/AGENTS.md",
-  "tests/AGENTS.md",
+  ".gigacode/skills",
+  "tests/ui/GIGACODE.md",
+  "tests/GIGACODE.md",
   "specs/constitution.md",
   "specs/README.md",
   "specs/features",
   "docs",
 ]
 [keep_sections]
-"AGENTS.md" = ["Проект", "Команды", "Границы"]
+"GIGACODE.md" = ["Проект", "Команды", "Границы"]
