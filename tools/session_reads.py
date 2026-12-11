@@ -9,9 +9,9 @@ https://code.claude.com/docs/en/sessions#where-transcripts-are-stored
 
 Что считаем по каждой сессии:
   - автозагрузка - файлы инструкций, которые Claude Code сам положил в контекст
-    (CLAUDE.md, импортированный AGENTS.md, вложенные правила);
+    (CLAUDE.md, импортированный GIGACODE.md, вложенные правила);
   - Read - файлы, которые агент открыл инструментом Read;
-  - Bash - файлы, упомянутые в командах (cat tests/AGENTS.md и т.п.);
+  - Bash - файлы, упомянутые в командах (cat tests/GIGACODE.md и т.п.);
   - Skill - вызванные скиллы.
 Сравниваем с инвентаризацией tools/audit_instructions.py: какие тексты ни разу не открывались.
 

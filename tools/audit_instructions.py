@@ -1,10 +1,10 @@
 """Инвентаризация текстов, которые видит агент: сколько их и во что они обходятся.
 
 Что ищем:
-  - AGENTS.md на всех уровнях и CLAUDE.md;
+  - GIGACODE.md на всех уровнях и CLAUDE.md;
   - скиллы .agents/skills/** (описание из frontmatter, тело SKILL.md, references/);
   - specs/**/*.md;
-  - docs/**/*.md, на которые ссылается хоть один AGENTS.md.
+  - docs/**/*.md, на которые ссылается хоть один GIGACODE.md.
 
 Тип файла:
   всегда       - попадает в контекст каждой сессии (корневые правила, описания скиллов);
@@ -59,7 +59,7 @@ def frontmatter_description(text: str) -> str:
 
 
 def referenced_docs(agents_files: list[Path]) -> set[Path]:
-    """docs/*.md, упомянутые в AGENTS.md: путь к файлу или к папке целиком."""
+    """docs/*.md, упомянутые в GIGACODE.md: путь к файлу или к папке целиком."""
     found: set[Path] = set()
     for file in agents_files:
         for ref in re.findall(r"docs/[\w./-]*", file.read_text("utf-8")):
@@ -73,7 +73,7 @@ def referenced_docs(agents_files: list[Path]) -> set[Path]:
 
 def inventory() -> list[Item]:
     items: list[Item] = []
-    agents = walk("**/AGENTS.md")
+    agents = walk("**/GIGACODE.md")
     for path in agents + walk("**/CLAUDE.md"):
         root_level = path.parent == ROOT
         size = path.stat().st_size
@@ -99,7 +99,7 @@ def inventory() -> list[Item]:
         items.append(Item(rel(path), ON_DEMAND, size, tokens(size), "спека"))
     for path in sorted(referenced_docs(agents)):
         size = path.stat().st_size
-        items.append(Item(rel(path), DOCS, size, tokens(size), "docs по ссылке из AGENTS.md"))
+        items.append(Item(rel(path), DOCS, size, tokens(size), "docs по ссылке из GIGACODE.md"))
     return items
 
 
@@ -127,7 +127,7 @@ def as_table(items: list[Item], sums: dict[str, int], markdown: bool) -> str:
         f"Всегда в контексте каждой сессии: ~{sums['always']} токенов",
         f"По требованию (вложенные правила, тела скиллов, спеки): ~{sums['on_demand']} токенов, "
         f"из них скиллы ~{sums['skills_on_demand']}",
-        f"Документация по ссылкам из AGENTS.md: ~{sums['docs']} токенов",
+        f"Документация по ссылкам из GIGACODE.md: ~{sums['docs']} токенов",
         "Оценка грубая: байты / 4. Плюс к этому агент получает системный промпт и описания "
         "инструментов своей обвязки - их здесь нет.",
     ]
