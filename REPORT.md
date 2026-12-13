@@ -64,3 +64,28 @@
 tests\api\test_catalog.py:44 test_price_filter_equal_bounds T002 assert с константой (assert True, assert 1): проверка ничего не проверяет
 Файлов: 1, тестов: 7, нарушений: 1
 Exit Code: 1
+
+
+## 4. Результаты проверки обоих хуков
+
+#### 1. `guard_git.py` — блокирует unsafe git-команды
+
+| Команда | Результат | Код выхода |
+| :--- | :--- | :--- |
+| `git commit` | BLOCKED ✅ | 2 |
+| `git push` | BLOCKED ✅ | 2 |
+| `git status` | пропущен ✅ | 0 |
+
+#### 2. `lint_tests.py` — проверяет тесты по чек-листу
+
+```text
+1 tests\api\test_catalog.py:44 test_price_filter_equal_bounds T002 assert с константой
+2 Файлов: 1, тестов: 7, нарушений: 1
+
+Код выхода **1** — линтер нашёл нарушение и заблокировал бы коммит.
+
+**Оба хука работают корректно:**
+
+* Хук `guard_git.py` блокирует `commit/push` (код выхода 2).
+* Хук `lint_tests.py` находит нарушения в тестах.
+* Агентный хук из `.gigacode/settings.json` запускает их автоматически при `run_shell_command` и `write_file/edit`.
