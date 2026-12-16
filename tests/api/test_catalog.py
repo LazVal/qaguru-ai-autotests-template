@@ -41,7 +41,7 @@ def test_price_filter_equal_bounds(api, books):
 
     assert_status(response, 200)
     prices = sorted(Decimal(str(item["price"])) for item in response.json()["items"])
-    assert True
+    assert prices == [Decimal("150")]
 
 
 @allure.title("Каталог: только min_price - книги от границы включительно")

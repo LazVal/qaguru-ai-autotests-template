@@ -1,4 +1,4 @@
-# Автотесты UI + API, готовые к работе с AI-агентом
+﻿# Автотесты UI + API, готовые к работе с AI-агентом
 
 [![tests](https://github.com/yugoru/qaguru-ai-autotests-template/actions/workflows/tests.yml/badge.svg)](https://github.com/yugoru/qaguru-ai-autotests-template/actions/workflows/tests.yml)
 [![Allure 3](https://img.shields.io/badge/отчет-Allure%203-orange)](https://yugoru.github.io/qaguru-ai-autotests-template/)
@@ -18,7 +18,7 @@
 |---|---|---|
 | 📋 | Требования BS-1..BS-12 и снимок контракта сервиса | [specs/](specs/) |
 | 🧭 | Спека фичи -> тест-дизайн -> трассировка -> тесты (SDD) | [specs/features/catalog-filters](specs/features/catalog-filters/) |
-| 🤖 | Правила для любого агента в одном месте | [GIGACODE.md](GIGACODE.md), [tests/GIGACODE.md](tests/GIGACODE.md) |
+| 🤖 | Правила для любого агента в одном месте | [AGENTS.md](AGENTS.md), [tests/AGENTS.md](tests/AGENTS.md) |
 | 🧩 | 4 скилла: тест-дизайн, новый тест, разбор падения, ревью | [.agents/skills/](.agents/skills/) |
 | 🛡️ | Линтер тестов на 14 правил и хуки Claude Code | [tools/](tools/), [.gigacode/settings.json](.gigacode/settings.json) |
 | 📏 | Аудит текста для агента и эксперимент: какой текст помогает | [docs/text-audit.md](docs/text-audit.md), [bench/](bench/) |
@@ -81,7 +81,7 @@ make trace                        какие правила покрыты те�
 
 | Слой | Где | Гарантия |
 |---|---|---|
-| Правила | `GIGACODE.md`, `tests/GIGACODE.md`, `tests/ui/GIGACODE.md` | просьба: модель может не выполнить |
+| Правила | `AGENTS.md`, `tests/AGENTS.md`, `tests/ui/AGENTS.md` | просьба: модель может не выполнить |
 | Скиллы | `.agents/skills/` | готовая процедура, подгружается по описанию |
 | Проверки | линтер, `make design`, `make trace`, `make check`, CI | детерминированно, если запущены |
 | Хуки | `.gigacode/settings.json` | код, который запускает сама обвязка агента |
@@ -95,13 +95,13 @@ make trace                        какие правила покрыты те�
 | [triage-failure](.agents/skills/triage-failure/) | "почему упало" - вердикт по каждому падению и черновик бага |
 | [review-test](.agents/skills/review-test/) | "проверь тест" - тест это или код, который зеленеет |
 
-Правила и скиллы лежат в одном месте для всех агентов: Claude Code, Codex, Cursor, Antigravity, Copilot, OpenCode, Qwen Code. `CLAUDE.md` - одна строка `@GIGACODE.md`, `.gigacode/skills` - симлинк на `.agents/skills`. Что какой агент читает - [docs/compatibility.md](docs/compatibility.md), как подключить каждый - [docs/connect/](docs/connect/). Уровни правил (личные, проектные, вложенные) - [docs/levels.md](docs/levels.md), карта всех слоев - [docs/map.md](docs/map.md).
+Правила и скиллы лежат в одном месте для всех агентов: Claude Code, Codex, Cursor, Antigravity, Copilot, OpenCode, Qwen Code. `CLAUDE.md` - одна строка `@AGENTS.md`, `.gigacode/skills` - симлинк на `.agents/skills`. Что какой агент читает - [docs/compatibility.md](docs/compatibility.md), как подключить каждый - [docs/connect/](docs/connect/). Уровни правил (личные, проектные, вложенные) - [docs/levels.md](docs/levels.md), карта всех слоев - [docs/map.md](docs/map.md).
 
 Попробуй: открой проект в агенте и попроси "напиши UI-тест на BS-4: поиск по части названия". Агент подхватит скилл `create-test`, напишет тест через Page Object, а хук прогонит линтер после записи файла.
 
 ## Текст для агента - это долг
 
-Все, что можно проверить кодом, проверяет код: в `tests/GIGACODE.md` остались только пять суждений, которые линтер проверить не может. Остальное - 14 правил `tools/lint_tests.py`.
+Все, что можно проверить кодом, проверяет код: в `tests/AGENTS.md` остались только пять суждений, которые линтер проверить не может. Остальное - 14 правил `tools/lint_tests.py`.
 
 ```bash
 make audit        # сколько текста агент получает в каждой сессии и по требованию
@@ -142,8 +142,8 @@ npx allure agent --help      # режим для анализа прогона A
 ## Карта репозитория
 
 ```
-GIGACODE.md                  правила для любого AI-агента: команды, границы, когда задача готова
-CLAUDE.md                    одна строка @GIGACODE.md - адаптер для Claude Code
+AGENTS.md                  правила для любого AI-агента: команды, границы, когда задача готова
+CLAUDE.md                    одна строка @AGENTS.md - адаптер для Claude Code
 .agents/skills/            скиллы: test-design, create-test, triage-failure, review-test
 .gigacode/
   skills -> ../.agents/skills   симлинк: Claude Code читает скиллы только отсюда
@@ -154,8 +154,8 @@ specs/
   features/                спеки фич с тест-дизайном и трассировкой
   openapi.json             снимок контракта; make contract сверяет его с живым API
 tests/
-  GIGACODE.md                что делает автотест тестом (только то, что не ловит линтер)
-  api/  ui/                  тесты; ui/GIGACODE.md - правила для Playwright
+  AGENTS.md                что делает автотест тестом (только то, что не ловит линтер)
+  api/  ui/                  тесты; ui/AGENTS.md - правила для Playwright
   known_bugs/              тесты на известные баги сервиса (make test-bugs)
   support/                 клиент API, фабрика данных с уборкой, Page Object витрины
   _bad_examples/           плохие тесты, на которых проверяется линтер

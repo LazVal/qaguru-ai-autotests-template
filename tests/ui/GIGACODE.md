@@ -1,6 +1,6 @@
-# tests/ui/GIGACODE.md
+﻿# tests/ui/AGENTS.md
 
-Только для UI-тестов (Playwright). Общие правила - `tests/GIGACODE.md`.
+Только для UI-тестов (Playwright). Общие правила - `tests/AGENTS.md`.
 
 - Все действия и локаторы страницы - в Page Object `tests/support/pages/`. В тесте нет селекторов.
 - Локаторы - по `id`, роли или тексту из разметки витрины. XPath ловит линтер (T014).
