@@ -91,7 +91,7 @@ Exit Code: 1
 * Агентный хук из `.gigacode/settings.json` запускает их автоматически при `run_shell_command` и `write_file/edit`.
 ```
 
-# REPORT.md — Домашнее задание по слою решений (ADR, T015)
+# Домашнее задание по слою решений (ADR, T015)
 
 ## 1. Что сделано
 
