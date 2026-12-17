@@ -1,3 +1,3 @@
 ﻿# tests/GIGACODE.md
 
-равила для тестов находятся в @tests/AGENTS.md.
+Правила для тестов находятся в @tests/AGENTS.md.
